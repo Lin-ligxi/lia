@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>热点数据分析</title>
+    <link rel="stylesheet" href="static/css/index.css" />
+</head>
+
+<body>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- 左侧：标题 + logo -->
+            <div class="nav-left">
+                <div class="logo">舆情数据分析</div>
+                <div class="nav-divider">|</div>
+                <div class="image-column">
+                    <div class="image-img">
+                        <img src="static/images/logo-1x.png" alt="logo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中间：导航链接 -->
+            <div class="nav-center">
+                <div class="nav-links">
+                    <a href="#" class="nav-link active">舆情首页</a>
+                    <a href="#" class="nav-link">实时动态</a>
+                    <a href="#" class="nav-link">情感分析</a>
+                    <a href="#" class="nav-link">地域分布</a>
+                    <a href="#" class="nav-link">热点话题</a>
+                </div>
+            </div>
+
+            <!-- 右侧：搜索框 -->
+            <div class="nav-right">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="搜索关键词...">
+                </div>
+            </div>
+        </div>
+
+    </nav>
+
+    <!-- 拉条 -->
+    <main class="page-content">
+        <section id="home" class="content-section">
+            <!-- 父容器 -->
+            <div class="viewport">
+                <div class="dashboard">
+
+                    <header>
+                        <div class="h1">
+                            <h1>美的产品百度热度分析
+                            </h1>
+                        </div>
+                        <div class="jieshao">基于全网用户反馈的深度洞察，实时追踪消费者声音与市场情绪变化</div>
+                        <div class="showTime">00:00:00</div>
+                        <script>
+                            var t = null;
+                            t = setTimeout(updateTime, 1000);
+                            function updateTime() {
+                                clearTimeout(t);
+                                dt = new Date();
+                                var h = dt.getHours();
+                                var m = dt.getMinutes();
+                                var s = dt.getSeconds();
+                                document.querySelector(".showTime").innerHTML =
+                                    h +
+                                    ":" +
+                                    m +
+                                    ":" +
+                                    s;
+                                t = setTimeout(updateTime, 1000);
+                            }
+                        </script>
+
+                        <div class="showTime1">2025-11-11</div>
+                        <script>
+                            (function () {
+                                let dateTimer = null;
+                                function updateDate() {
+                                    clearTimeout(dateTimer);
+                                    const dt = new Date();
+                                    const y = dt.getFullYear();
+                                    const mt = (dt.getMonth() + 1).toString().padStart(2, '0');
+                                    const day = dt.getDate().toString().padStart(2, '0');
+                                    document.querySelector(".showTime1").textContent = `${y}-${mt}-${day}`;
+                                    dateTimer = setTimeout(updateDate, 1000);
+                                }
+                                updateDate();
+                            })();
+                        </script>
+
+                        <div class="showweek"></div>
+                        <script>
+                            (function () {
+                                const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+                                function updateWeek() {
+                                    const dt = new Date();
+                                    const dayOfWeek = dt.getDay();
+                                    document.querySelector(".showweek").textContent = weekDays[dayOfWeek];
+                                    setTimeout(updateWeek, 1000);
+                                }
+                                updateWeek();
+                            })();
+                        </script>
+                    </header>
+
+                    <section class="mainbox">
+                        <div class="column">
+                            <div class="panelbar bar">
+                                <h2>舆情情感分析-柱状图</h2>
+                                <div class="chart"></div>
+                                <div class="footer"></div>
+                            </div>
+                            <div class="panelline line">
+                                <h2>话题热度升降-折线图</h2>
+                                <div class="chart"></div>
+                                <div class="footer"></div>
+                            </div>
+                        </div>
+
+                        <div class="column2">
+                            <div class="panelmap map">
+                                <h2>地域产品使用热度分布-地图</h2>
+                                <div class="chart"></div>
+                            </div>
+
+                            <div class="panelscatter scatter">
+                                <h2>各产品出现频率对比分析-气泡图</h2>
+                                <div class="chart"></div>
+                            </div>
+                        </div>
+
+                        <div class="column1">
+                            <div class="panelpie pie">
+                                <h2>产品话题分布-饼图</h2>
+                                <div class="chart"></div>
+                                <div class="footer"></div>
+                            </div>
+                            <div class="panelrader radar">
+                                <h2>用户评价情感对比分析-雷达图</h2>
+                                <div class="chart"></div>
+                                <div class="footer"></div>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 热点话题 -->
+            <div class="right-column">
+                <div class="hot-topics">
+                    <div class="hot-topics-header">
+                        <h3 class="hot-topics-title">热点话题</h3>
+                        <span class="trending-now">🔥 实时更新</span>
+                    </div>
+                    <div class="topic-list">
+                        {% for topic in hot_topics %}
+                        <div class="topic-item" onclick="showTopicDetail('{{ topic.title }}')">
+                            <div class="topic-rank">{{ loop.index }}</div>
+                            <div class="topic-content">
+                                <h4>{{ topic.title }}</h4>
+                                <p>{{ topic.summary }}</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <!-- 备用项：如果没有数据 -->
+                        <div class="topic-item">
+                            <div class="topic-rank">-</div>
+                            <div class="topic-content">
+                                <h4>暂无热点</h4>
+                                <p>当前没有检测到热门用户反馈话题</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <!-- 在</body>前添加以下脚本 -->
+        <script>
+            // 全局数据存储（用于myMap.js访问）
+            window.chartData = null;
+            window.dataLoading = true;
+
+            // 确保myMap.js在index.js之后加载
+            document.addEventListener('DOMContentLoaded', function () {
+                // index.js会在这里设置window.chartData
+            });
+        </script>
+    </main>
+
+<script src="static/js/flexible.js"></script>
+<script src="static/js/jquery.js"></script>
+<script src="static/js/echarts.min.js"></script>
+<script src="static/js/china.js"></script>
+<script src="static/js/index.js"></script>
+<script src="static/js/myMap.js"></script>
+</body>
+
+</html>
